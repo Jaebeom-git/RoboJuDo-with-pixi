@@ -33,3 +33,41 @@ exclude = ["__pycache__", ".venv", "build", "dist", "logs", "data", "robojudo/co
 lint.select = ["E", "F", "I", "B", "UP"]
 lint.ignore = ["B008"]
 lint.fixable = ["ALL"]
+
+
+[tool.pixi.workspace]
+name = "RoboJuDo"
+channels = ["https://prefix.dev/conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.dependencies]
+python = "3.11.*"
+pip = "*"
+cmake = "*"
+ninja = "*"
+pkg-config = "*"
+c-compiler = "*"
+cxx-compiler = "*"
+libstdcxx-ng = "*"
+libgcc-ng = "*"
+
+[tool.pixi.pypi-dependencies]
+torch = { version = "*", index = "https://download.pytorch.org/whl/cpu" }
+robojudo = { path = ".", editable = true }
+# unitree_sdk2py = { path = "../unitree_sdk2_python", editable = true }
+
+[tool.pixi.tasks.install-cyclonedds-wheel]
+cmd = "python -m pip install --find-links=./wheelhouse cyclonedds==0.10.2"
+# https://github.com/LY1806620741/cyclonedds-python/releases/tag/0.10.2
+
+[tool.pixi.tasks.install-unitree-sdk]
+cmd = "python -m pip install --no-build-isolation -e ../unitree_sdk2_python"
+
+[tool.pixi.tasks.install-submodule]
+cmd = "python submodule_install.py unitree_cpp mujoco_viewer"
+
+[tool.pixi.tasks.setup]
+depends-on = ["install-cyclonedds-wheel", "install-unitree-sdk", "install-submodule"]
+
+[tool.pixi.activation]
+scripts = ["scripts/pixi_activate.sh"]

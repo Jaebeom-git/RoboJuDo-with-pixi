@@ -1,3 +1,48 @@
+<!-- ========================================================= -->
+<!-- Fork Notice (RoboJuDo-with-pixi)                           -->
+<!-- ========================================================= -->
+
+# 🚀 Quick Setup (This Fork: Pixi + Python 3.11)
+
+This repository is a **fork** of the original RoboJuDo repo, with a **Pixi-based** setup flow.
+
+- Upstream (original): `https://github.com/HansZ8/RoboJuDo`
+- This fork: `https://github.com/Jaebeom-git/RoboJuDo-with-pixi`
+
+---
+
+## Setup (Python 3.11)
+
+### 1) Clone
+```bash
+git clone https://github.com/Jaebeom-git/RoboJuDo-with-pixi.git
+cd RoboJuDo-with-pixi
+```
+
+### 2) Prepare wheelhouse for CycloneDDS (required)
+```bash
+mkdir -p wheelhouse
+```
+
+Download the **CycloneDDS Python wheel (v0.10.2)** from:
+- `https://github.com/LY1806620741/cyclonedds-python/releases/tag/0.10.2`
+
+Then place the downloaded **`.whl`** file into:
+- `./wheelhouse/`
+
+### 3) Run setup
+```bash
+pixi run setup
+```
+
+---
+
+> ✅ **Original upstream README starts below (unchanged)**
+
+<!-- ========================================================= -->
+<!-- Upstream README (Original)                                -->
+<!-- ========================================================= -->
+
 <div align="center">
 <h1>RoboJuDo 🤖</h1>
 
